@@ -19,13 +19,13 @@ The following requirements are needed by this module:
 
 - <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) (>= 1.9)
 
-- <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (>=4.20.0)
+- <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) (5.7.0)
 
 ## Providers
 
 The following providers are used by this module:
 
-- <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) (4.63.0)
+- <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) (5.7.0)
 
 ## Required Inputs
 
@@ -94,7 +94,7 @@ object({
       topology_manager_policy   = optional(string, null)
       allowed_unsafe_sysctls    = optional(list(string), null)
       container_log_max_size_mb = optional(string, null)
-      container_log_max_files    = optional(number, null)
+      container_log_max_files   = optional(number, null)
       pod_max_pid               = optional(number, null)
     }), null)
 
@@ -234,7 +234,7 @@ list(object({
       topology_manager_policy   = optional(string, null)
       allowed_unsafe_sysctls    = optional(list(string), null)
       container_log_max_size_mb = optional(string, null)
-      container_log_max_files    = optional(number, null)
+      container_log_max_files   = optional(number, null)
       pod_max_pid               = optional(number, null)
     }), null)
 
@@ -791,6 +791,14 @@ Type: `string`
 
 Default: `"NodeImage"`
 
+### <a name="input_node_provisioning_mode"></a> [node\_provisioning\_mode](#input\_node\_provisioning\_mode)
+
+Description: AKS node provisioning mode (azurerm 5.0). "Manual" = traditional node pools; "Auto" = node auto-provisioning.
+
+Type: `string`
+
+Default: `"Manual"`
+
 ### <a name="input_node_provisioning_profile"></a> [node\_provisioning\_profile](#input\_node\_provisioning\_profile)
 
 Description: Node provisioning profile configuration for the AKS cluster.
@@ -1134,9 +1142,9 @@ Description: The private FQDN of the Kubernetes cluster API server. Only set whe
 
 The following resources are used by this module:
 
-- [azurerm_kubernetes_cluster.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster) (resource)
-- [azurerm_kubernetes_cluster_node_pool.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster_node_pool) (resource)
-- [azurerm_resource_group.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/resource_group) (data source)
+- [azurerm_kubernetes_cluster.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/kubernetes_cluster) (resource)
+- [azurerm_kubernetes_cluster_node_pool.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/resources/kubernetes_cluster_node_pool) (resource)
+- [azurerm_resource_group.this](https://registry.terraform.io/providers/hashicorp/azurerm/5.7.0/docs/data-sources/resource_group) (data source)
 
 ## Usage
 
